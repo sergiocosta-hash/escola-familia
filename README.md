@@ -87,7 +87,7 @@ propósito: dados fictícios não devem ir para o banco de uso real da escola.
 O deploy é automático: cada merge na `main` com o CI verde é publicado no
 [Render](https://render.com), conforme o arquivo `render.yaml`.
 
-- API: https://escola-familia-api.onrender.com/docs
+- API: https://escola-familia-api-k04e.onrender.com/docs
 
 O plano gratuito desliga a API depois de 15 minutos sem acesso. A primeira
 requisição depois disso demora cerca de um minuto.
