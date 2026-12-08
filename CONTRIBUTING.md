@@ -8,7 +8,7 @@
 2. Clone o repositório e instale as dependências:
 
 ```bash
-git clone git@github.com:SWillames/escola-familia.git
+git clone https://github.com/sergiocosta-hash/escola-familia.git
 cd escola-familia
 uv sync
 cp .env.example .env
