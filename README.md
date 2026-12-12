@@ -82,6 +82,25 @@ uv run python -m scripts.dados_demo
 O script não faz nada se os dados já existirem. Ele não é uma migração de
 propósito: dados fictícios não devem ir para o banco de uso real da escola.
 
+## Criar usuários
+
+```bash
+uv run python -m scripts.criar_usuario
+```
+
+O script pergunta nome, e-mail, perfil e senha. A senha não aparece na tela e
+precisa ser digitada duas vezes. O e-mail é guardado em minúsculas, e a senha
+só como hash (Argon2).
+
+Para criar no banco de produção, use a **External Database URL** do Render,
+sem deixar a senha do banco na tela nem no histórico do terminal:
+
+```bash
+read -rs "URL_RENDER?Cole a URL e aperte Enter: "
+DATABASE_URL="$URL_RENDER" uv run python -m scripts.criar_usuario
+unset URL_RENDER
+```
+
 ## Deploy
 
 O deploy é automático: cada merge na `main` com o CI verde é publicado no
