@@ -62,8 +62,8 @@ entra por pull request (PR), com o CI verde.
    ```bash
    docker compose up -d --wait db
    uv run alembic upgrade head
+   uv run ruff check --fix .
    uv run ruff format .
-   uv run ruff check .
    uv run pytest
    ```
 5. Envie a branch e abra o PR no GitHub:
@@ -71,12 +71,23 @@ entra por pull request (PR), com o CI verde.
    git push -u origin feat/cadastro-de-turmas
    ```
 6. Espere o CI ficar verde e a revisão. O merge é feito com **Squash and merge**.
-7. Depois do merge, volte para a `main` e apague a branch local:
+7. Depois do merge, volte para a `main` e apague a branch local. Use `-D` (maiúsculo): como o
+   merge é feito com squash, o git não reconhece a branch como incorporada e recusaria o `-d`.
+   Só faça isso **depois** que o PR foi mergeado.
    ```bash
    git switch main
    git pull
-   git branch -d feat/cadastro-de-turmas
+   git branch -D feat/cadastro-de-turmas
    ```
+
+## Organização dos modelos
+
+- Um arquivo por tabela em `app/models/` (`aluno.py`, `ocorrencia.py`, `usuario.py`...).
+- Um enum fica no arquivo da tabela que o usa (`Momento` em `ocorrencia.py`, `Perfil` em `usuario.py`).
+  Se um enum passar a ser usado por mais de uma tabela, ele ganha um arquivo próprio.
+- Todo modelo novo é importado em `app/models/__init__.py` e listado no `__all__`. Sem isso, o
+  Alembic não enxerga a tabela e o `--autogenerate` gera uma migração vazia.
+- Fora da pasta `app/models/`, importe sempre do pacote: `from app.models import Aluno`.
 
 ## Mudanças no banco (migrações)
 
