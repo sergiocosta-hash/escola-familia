@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.models import Momento
+from app.models import Momento, Perfil
 
 
 class Leitura(BaseModel):
@@ -71,3 +71,15 @@ class OcorrenciaLeitura(Leitura):
     data_fim: date | None
     registrado_por: str
     comentarios: list[ComentarioLeitura]
+
+
+class LoginEntrada(BaseModel):
+    email: str = Field(max_length=254)
+    senha: str = Field(min_length=1, max_length=200)
+
+
+class UsuarioLeitura(Leitura):
+    id: int
+    nome: str
+    email: str
+    perfil: Perfil

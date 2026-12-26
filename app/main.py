@@ -7,12 +7,13 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.session import SessionDep
-from app.routers import escola
+from app.routers import auth, escola
 
 PASTA_STATIC = Path(__file__).parent / "static"
 
 app = FastAPI(title="Sistema Escola-Família", version="0.1.0")
 
+app.include_router(auth.router)
 app.include_router(escola.router)
 app.mount("/static", StaticFiles(directory=PASTA_STATIC), name="static")
 

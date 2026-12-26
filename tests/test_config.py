@@ -23,3 +23,9 @@ def test_database_url_e_obrigatoria(monkeypatch):
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_cookie_seguro_ligado_por_padrao():
+    settings = Settings(_env_file=None, database_url="postgresql://u:s@localhost/banco")
+
+    assert settings.cookie_seguro is True

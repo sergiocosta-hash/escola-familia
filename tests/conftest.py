@@ -71,6 +71,6 @@ def sessao(conexao: Connection) -> Iterator[Session]:
 @pytest.fixture
 def client(sessao: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_session] = lambda: sessao
-    with TestClient(app) as cliente:
+    with TestClient(app, base_url="https://testserver") as cliente:
         yield cliente
     app.dependency_overrides.clear()
