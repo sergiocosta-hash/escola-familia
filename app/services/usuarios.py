@@ -1,10 +1,11 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.seguranca import gerar_hash_senha
+from app.core.seguranca import gerar_hash_senha, verificar_senha
 from app.models import Perfil, Usuario
 
 TAMANHO_MINIMO_SENHA = 8
+_HASH_FALSO = gerar_hash_senha("senha-que-ninguem-usa")
 
 
 class ErroCadastroUsuario(ValueError):
@@ -33,4 +34,14 @@ def criar_usuario(sessao: Session, nome: str, email: str, senha: str, perfil: Pe
     usuario = Usuario(nome=nome, email=email, senha_hash=gerar_hash_senha(senha), perfil=perfil)
     sessao.add(usuario)
     sessao.flush()
+    return usuario
+
+
+def autenticar(sessao: Session, email: str, senha: str) -> Usuario | None:
+    usuario = sessao.scalar(select(Usuario).where(Usuario.email == normalizar_email(email)))
+    if usuario is None:
+        verificar_senha(senha, _HASH_FALSO)
+        return None
+    if not verificar_senha(senha, usuario.senha_hash) or not usuario.ativo:
+        return None
     return usuario

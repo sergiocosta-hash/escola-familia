@@ -1,7 +1,7 @@
 import pytest
 
 from app.models import Perfil
-from app.services.usuarios import ErroCadastroUsuario, criar_usuario, normalizar_email
+from app.services.usuarios import ErroCadastroUsuario, autenticar, criar_usuario, normalizar_email
 
 
 def test_normaliza_email():
@@ -39,3 +39,34 @@ def test_recusa_email_ja_cadastrado_mesmo_com_maiusculas(sessao):
         criar_usuario(
             sessao, "Outra Maria", "MARIA@escola.exemplo", "outra-senha-456", Perfil.PROFESSOR
         )
+
+
+def test_autentica_com_email_em_maiusculas(sessao):
+    usuario = criar_usuario(
+        sessao, "Maria", "maria@escola.exemplo", "senha-forte-123", Perfil.GESTAO
+    )
+
+    assert autenticar(sessao, " MARIA@escola.exemplo", "senha-forte-123") is usuario
+
+
+@pytest.mark.parametrize(
+    ("email", "senha"),
+    [
+        ("maria@escola.exemplo", "senha-errada"),
+        ("ninguem@escola.exemplo", "senha-forte-123"),
+    ],
+)
+def test_recusa_credenciais_invalidas(sessao, email, senha):
+    criar_usuario(sessao, "Maria", "maria@escola.exemplo", "senha-forte-123", Perfil.GESTAO)
+
+    assert autenticar(sessao, email, senha) is None
+
+
+def test_recusa_usuario_desativado_mesmo_com_senha_certa(sessao):
+    usuario = criar_usuario(
+        sessao, "Maria", "maria@escola.exemplo", "senha-forte-123", Perfil.GESTAO
+    )
+    usuario.ativo = False
+    sessao.flush()
+
+    assert autenticar(sessao, "maria@escola.exemplo", "senha-forte-123") is None
