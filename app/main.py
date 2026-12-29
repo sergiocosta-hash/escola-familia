@@ -1,6 +1,7 @@
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
@@ -12,6 +13,17 @@ from app.routers import auth, escola
 PASTA_STATIC = Path(__file__).parent / "static"
 
 app = FastAPI(title="Sistema Escola-Família", version="0.1.0")
+
+
+@app.middleware("http")
+async def revalidar_arquivos_do_front(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    resposta = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        resposta.headers["Cache-Control"] = "no-cache"
+    return resposta
+
 
 app.include_router(auth.router)
 app.include_router(escola.router)
