@@ -11,6 +11,7 @@ Projeto desenvolvido com alunos para a feira de ciências.
 
 - Python 3.14
 - FastAPI
+- React + Vite (novo front, em construção)
 - SQLAlchemy 2 + Alembic
 - PostgreSQL 18
 - uv (gerenciador de dependências e ambiente)
@@ -33,6 +34,21 @@ uv run fastapi dev app/main.py
 A documentação interativa da API fica em http://127.0.0.1:8000/docs.
 
 Sem Docker? Veja a seção "Sem Docker" no [guia de contribuição](CONTRIBUTING.md).
+
+## Novo front em React (em construção)
+
+Pré-requisito: Node 24. Com a API rodando em outro terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+O front fica em http://localhost:5173, e as chamadas de `/api` são repassadas
+para a API. Antes de enviar um PR, rode `npm run lint` e `npm run build`.
+
+O sistema publicado ainda usa o front antigo, em `app/static/`.
 
 ## Como rodar com Docker
 
