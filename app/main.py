@@ -1,33 +1,26 @@
-from collections.abc import Awaitable, Callable
 from pathlib import Path
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.session import SessionDep
+from app.front import definir_cache_do_front, montar_react
 from app.routers import auth, escola
 
 PASTA_STATIC = Path(__file__).parent / "static"
+PASTA_REACT = Path(__file__).parent.parent / "frontend" / "dist"
 
 app = FastAPI(title="Sistema Escola-Família", version="0.1.0")
 
 
-@app.middleware("http")
-async def revalidar_arquivos_do_front(
-    request: Request, call_next: Callable[[Request], Awaitable[Response]]
-) -> Response:
-    resposta = await call_next(request)
-    if request.url.path == "/" or request.url.path.startswith("/static/"):
-        resposta.headers["Cache-Control"] = "no-cache"
-    return resposta
-
-
+app.middleware("http")(definir_cache_do_front)
 app.include_router(auth.router, prefix="/api")
 app.include_router(escola.router, prefix="/api")
 app.mount("/static", StaticFiles(directory=PASTA_STATIC), name="static")
+montar_react(app, PASTA_REACT)
 
 
 @app.get("/", include_in_schema=False)
