@@ -25,8 +25,8 @@ async def revalidar_arquivos_do_front(
     return resposta
 
 
-app.include_router(auth.router)
-app.include_router(escola.router)
+app.include_router(auth.router, prefix="/api")
+app.include_router(escola.router, prefix="/api")
 app.mount("/static", StaticFiles(directory=PASTA_STATIC), name="static")
 
 
