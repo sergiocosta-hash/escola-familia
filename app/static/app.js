@@ -13,7 +13,7 @@ const telaEstreita = window.matchMedia("(max-width: 800px)");
 const $ = (id) => document.getElementById(id);
 
 async function api(caminho, opcoes = {}) {
-  const resposta = await fetch(caminho, {
+  const resposta = await fetch(`/api${caminho}`, {
     headers: { "Content-Type": "application/json" },
     ...opcoes,
   });

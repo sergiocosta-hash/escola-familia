@@ -14,7 +14,7 @@ def criar_maria(sessao):
 
 
 def fazer_login(client, email=EMAIL, senha=SENHA):
-    return client.post("/auth/login", json={"email": email, "senha": senha})
+    return client.post("/api/auth/login", json={"email": email, "senha": senha})
 
 
 def test_login_devolve_usuario_e_grava_cookie_protegido(client, sessao):
@@ -51,14 +51,14 @@ def test_login_recusa_com_a_mesma_mensagem(client, sessao, email, senha):
 
 
 def test_eu_sem_login_responde_401(client):
-    assert client.get("/auth/eu").status_code == 401
+    assert client.get("/api/auth/eu").status_code == 401
 
 
 def test_eu_depois_do_login_devolve_o_usuario(client, sessao):
     criar_maria(sessao)
     fazer_login(client)
 
-    resposta = client.get("/auth/eu")
+    resposta = client.get("/api/auth/eu")
 
     assert resposta.status_code == 200
     assert resposta.json()["email"] == EMAIL
@@ -68,12 +68,12 @@ def test_logout_encerra_a_sessao(client, sessao):
     criar_maria(sessao)
     fazer_login(client)
 
-    resposta = client.post("/auth/logout")
+    resposta = client.post("/api/auth/logout")
 
     assert resposta.status_code == 204
-    assert client.get("/auth/eu").status_code == 401
+    assert client.get("/api/auth/eu").status_code == 401
     assert sessao.scalar(select(SessaoUsuario)) is None
 
 
 def test_logout_sem_login_tambem_funciona(client):
-    assert client.post("/auth/logout").status_code == 204
+    assert client.post("/api/auth/logout").status_code == 204
