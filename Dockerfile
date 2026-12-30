@@ -1,3 +1,13 @@
+FROM node:24-slim AS front
+
+WORKDIR /front
+
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend ./
+RUN npm run build
+
 FROM python:3.14-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /uvx /bin/
@@ -15,6 +25,7 @@ RUN uv sync --locked --no-dev
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app
+COPY --from=front /front/dist ./frontend/dist
 
 ENV PATH="/code/.venv/bin:$PATH"
 
