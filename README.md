@@ -45,10 +45,12 @@ npm install
 npm run dev
 ```
 
-O front fica em http://localhost:5173, e as chamadas de `/api` são repassadas
-para a API. Antes de enviar um PR, rode `npm run lint` e `npm run build`.
+O front fica em http://localhost:5173/novo/, e as chamadas de `/api` são
+repassadas para a API. Antes de enviar um PR, rode `npm run lint` e
+`npm run build`.
 
-O sistema publicado ainda usa o front antigo, em `app/static/`.
+Em produção, ele é publicado em `/novo`. A página principal ainda usa o front
+antigo, em `app/static/`.
 
 ## Como rodar com Docker
 
@@ -64,8 +66,8 @@ Para parar: `docker compose down`.
 
 As migrações do banco são aplicadas automaticamente quando a API inicia.
 
-Use `--build` sempre que o `Dockerfile` ou as dependências mudarem. Sem ele, o
-Compose reaproveita a imagem antiga.
+Use `--build` sempre que o `Dockerfile`, as dependências ou o código em
+`frontend/` mudarem. Sem ele, o Compose reaproveita a imagem antiga.
 
 ## Testes e qualidade de código
 
