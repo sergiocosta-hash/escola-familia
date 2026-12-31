@@ -1,18 +1,11 @@
-import { useEffect, useState } from 'react'
-import { api } from './api.js'
+import { useState } from 'react'
 import ListaAlunos from './componentes/ListaAlunos.jsx'
 import SeletorTurma from './componentes/SeletorTurma.jsx'
+import { useApi } from './useApi.js'
 
 function App() {
-  const [turmas, setTurmas] = useState(null)
-  const [erro, setErro] = useState(null)
+  const { dados: turmas, erro } = useApi('/turmas')
   const [turmaId, setTurmaId] = useState('')
-
-  useEffect(() => {
-    api('/turmas')
-      .then((dados) => setTurmas(dados))
-      .catch((falha) => setErro(falha.message))
-  }, [])
 
   return (
     <main>
