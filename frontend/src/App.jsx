@@ -19,7 +19,7 @@ function App() {
       <h1>Sistema Escola-Família</h1>
       {erro && <p role="alert">{erro}</p>}
       {!erro && !turmas && <p>Carregando…</p>}
-      {turmas && <SeletorTurma turmas={turmas} turmaId={turmaId} aoEscolher={setTurmaId} />}
+      {turmas && <SeletorTurma turmas={turmas} turmaId={turmaId} aoEscolher={escolherTurma} />}
       {turmaId && <ListaAlunos key={turmaId} turmaId={turmaId} aoEscolher={setAluno} />}
       {aluno && <LinhaDoTempo key={aluno.id} aluno={aluno} />}
     </main>
