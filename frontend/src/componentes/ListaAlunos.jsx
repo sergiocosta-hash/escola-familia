@@ -8,7 +8,7 @@ function ListaAlunos({ turmaId, aoEscolher }) {
   if (alunos.length === 0) return <p>Nenhum aluno nesta turma.</p>
 
   return (
-    <ul>
+      <ul className="lista">
       {alunos.map((aluno) => (
         <li key={aluno.id}>
           <button type="button" onClick={() => aoEscolher(aluno)}>

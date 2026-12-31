@@ -1,7 +1,91 @@
+:root {
+  --azul: #1e3a5f;
+  --vermelho: #b91c1c;
+  --borda: #cbd5e1;
+  --texto-suave: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 1rem;
   font-family: system-ui, sans-serif;
   color: #1f2937;
   background: #f4f6f9;
+}
+
+main {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  color: var(--azul);
+}
+
+button,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+}
+
+button {
+  text-align: left;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--azul);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao {
+  padding: 1rem;
+  background: white;
+  border-left: 5px solid var(--azul);
+  border-radius: 0.5rem;
+}
+
+.cartao.urgente {
+  border-left-color: var(--vermelho);
+}
+
+.cartao p {
+  margin: 0.5rem 0;
+}
+
+.cartao small {
+  color: var(--texto-suave);
+}
+
+.selo {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  color: white;
+  background: var(--vermelho);
+  border-radius: 1rem;
 }
