@@ -1,15 +1,7 @@
-import { useEffect, useState } from 'react'
-import { api } from '../api.js'
+import { useApi } from '../useApi.js'
 
-function ListaAlunos({ turmaId }) {
-  const [alunos, setAlunos] = useState(null)
-  const [erro, setErro] = useState(null)
-
-  useEffect(() => {
-    api(`/turmas/${turmaId}/alunos`)
-      .then((dados) => setAlunos(dados))
-      .catch((falha) => setErro(falha.message))
-  }, [turmaId])
+function ListaAlunos({ turmaId, aoEscolher }) {
+  const { dados: alunos, erro } = useApi(`/turmas/${turmaId}/alunos`)
 
   if (erro) return <p role="alert">{erro}</p>
   if (!alunos) return <p>Carregando…</p>
@@ -18,7 +10,11 @@ function ListaAlunos({ turmaId }) {
   return (
     <ul>
       {alunos.map((aluno) => (
-        <li key={aluno.id}>{aluno.nome}</li>
+        <li key={aluno.id}>
+          <button type="button" onClick={() => aoEscolher(aluno)}>
+            {aluno.nome}
+          </button>
+        </li>
       ))}
     </ul>
   )
